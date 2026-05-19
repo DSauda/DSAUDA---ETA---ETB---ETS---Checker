@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETA / ETB / ETS Checker v3</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">🛳️</div>
+    <div class="brand-text">
+      <div class="brand-eye">Shipping Arrival Monitor v3</div>
+      <div class="brand-title">ETA / ETB / <em>ETS</em></div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="date-box">
+      <label>Referência</label>
+      <input type="date" id="ref-date">
+      <button class="btn-today" id="btn-today">Hoje</button>
+    </div>
+    <div class="dl-toggle">
+      <button class="active" id="btn-eta">🕐 Live ETA</button>
+      <button id="btn-etb">⚓ Live ETB</button>
+      <button id="btn-ets">🚢 Live ETS</button>
+    </div>
+  </div>
+</header>
+
+<div class="section-label">Planilhas de dados</div>
+<div class="upload-grid">
+  <div class="drop-zone" id="zone-am">
+    <input type="file" id="file-am" accept=".xlsx,.xls,.csv">
+    <span class="dz-icon">🌎</span>
+    <div class="dz-title">AMERICAS</div>
+    <div class="dz-sub" id="label-am">arraste o arquivo aqui</div>
+  </div>
+  <div class="drop-zone" id="zone-eu">
+    <input type="file" id="file-eu" accept=".xlsx,.xls,.csv">
+    <span class="dz-icon">🌍</span>
+    <div class="dz-title">EUROPE</div>
+    <div class="dz-sub" id="label-eu">arraste o arquivo aqui</div>
+  </div>
+  <div class="drop-zone" id="zone-log">
+    <input type="file" id="file-log" accept=".xlsx,.xls,.csv">
+    <span class="dz-icon">📋</span>
+    <div class="dz-title">SCHEDULE LOG-IN</div>
+    <div class="dz-sub" id="label-log">arquivo Schedule Log-In</div>
+    <span class="dz-opt">opcional</span>
+  </div>
+  <div class="drop-zone" id="zone-pos">
+    <input type="file" id="file-pos" accept=".xlsx,.xls,.csv">
+    <span class="dz-icon">📍</span>
+    <div class="dz-title">DAILY POSITION</div>
+    <div class="dz-sub" id="label-pos">arquivo Full Daily Position</div>
+    <span class="dz-opt">opcional</span>
+  </div>
+</div>
+<div class="upload-grid" style="grid-template-columns: 1fr; max-width: 260px;">
+  <div class="drop-zone" id="zone-ex">
+    <input type="file" id="file-ex" accept=".xlsx,.xls,.csv">
+    <span class="dz-icon">➕</span>
+    <div class="dz-title">Extra Loader</div>
+    <div class="dz-sub" id="label-ex">arquivo adicional</div>
+    <span class="dz-opt">opcional</span>
+  </div>
+</div>
+
+<div class="filter-row">
+  <label>Filtrar por serviço / string:</label>
+  <input type="text" id="filter-string" placeholder="ex: CARIOCA, MSC, UCLA — vírgula para múltiplos">
+  <span class="filter-hint">vazio = todas as abas</span>
+</div>
+
+<div id="error-area"></div>
+<button id="btn-run" disabled>Analisar Chegadas</button>
+
+<div id="results">
+  <div class="results-header">
+    <div>
+      <div class="results-hl" id="results-hl">—</div>
+      <div class="results-sub-info" id="results-sub"></div>
+    </div>
+    <div class="rh-right">
+      <span class="count-pill" id="count-pill">0</span>
+      <button id="copy-btn">⎘ Copiar</button>
+    </div>
+  </div>
+  <div id="results-body"></div>
+</div>
+
+<footer>ETA / ETB / ETS Checker v3 · Detecção automática de layout (Schedule Log-In + Full Daily Position + EXTRA) · Processamento 100% local · Nenhum dado enviado a servidores</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
